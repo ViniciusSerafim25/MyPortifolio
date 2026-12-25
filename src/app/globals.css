@@ -16,6 +16,9 @@
   --quente: #f0abfc;
   --botao: #7c3aed;
   --brilho: 124 58 237;
+  --degrade: #a78bfa, #818cf8, #38bdf8;
+  --degrade-botao: #7c3aed, #2563eb;
+  --ponto: #38bdf8;
 }
 :root[data-energia="desligada"] {
   --cartao: #12070a;
@@ -23,6 +26,9 @@
   --quente: #ff5a3c;
   --botao: #c8143f;
   --brilho: 225 29 60;
+  --degrade: #fda4af, #fb7185, #ff5a3c;
+  --degrade-botao: #c8143f, #b4321c;
+  --ponto: #ff5a3c;
 }
 
 @theme inline {
@@ -111,14 +117,6 @@ p {
   background: var(--botao);
   box-shadow: 0 10px 44px -6px rgb(var(--brilho) / 0.95);
 }
-.botao-icone {
-  width: 3rem;
-  padding: 0;
-}
-.botao-icone svg {
-  width: 1.3rem;
-  height: 1.3rem;
-}
 
 /* Cartão com uma luz que segue o ponteiro (--mx e --my vêm de cartao.tsx). */
 .cartao {
@@ -199,6 +197,102 @@ p {
 }
 
 /* ---------- abertura ---------- */
+
+/* Grade fina e clarão atrás da apresentação. */
+.abertura::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgb(148 163 184 / 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, rgb(148 163 184 / 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(34rem 26rem at 22% 0%, rgb(var(--brilho) / 0.24), transparent 72%);
+  mask-image: linear-gradient(#000 55%, transparent);
+  pointer-events: none;
+}
+.apresentacao {
+  font-family: var(--font-geist), var(--font-sans);
+}
+.apresentacao h1 {
+  font-family: inherit;
+  font-size: clamp(2.2rem, 10vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.apresentacao .mono {
+  font-family: var(--font-geist-mono), monospace;
+}
+.cargo {
+  padding-bottom: 0.12em;
+  background: linear-gradient(to right, var(--degrade));
+  background-clip: text;
+  color: transparent;
+}
+.disponivel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid rgb(var(--brilho) / 0.45);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  background: rgb(var(--brilho) / 0.14);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.disponivel i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ponto);
+  animation: pulsar 2s ease-out infinite;
+}
+@keyframes pulsar {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ponto) 70%, transparent);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 0.5rem transparent;
+  }
+}
+.acao {
+  display: inline-flex;
+  min-height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 0.75rem;
+  padding: 0 1.5rem;
+  background: rgb(255 255 255 / 0.05);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.acao:hover {
+  border-color: var(--destaque);
+  background: rgb(255 255 255 / 0.09);
+}
+.acao-cheia,
+.acao-cheia:hover {
+  border: 0;
+  background: linear-gradient(to right, var(--degrade-botao));
+  color: #fff;
+  box-shadow: 0 0 25px rgb(var(--brilho) / 0.4);
+}
+.acao-cheia:hover {
+  box-shadow: 0 0 36px rgb(var(--brilho) / 0.7);
+}
+.acao-icone {
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+.acao-icone svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
 
 /* No computador a galáxia passa por trás do texto e sai pela direita da página. */
 @media (min-width: 64rem) {
