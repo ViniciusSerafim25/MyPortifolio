@@ -1,100 +1,53 @@
 "use client";
 
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useSyncExternalStore,
-} from "react";
-import {
-  Language,
-  PortfolioContent,
-  portfolioContent,
-} from "@/data/portfolio";
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { conteudo, type Conteudo, type Language } from "@/data/portfolio";
 
-interface LanguageContextValue {
-  lang: Language;
-  setLang: (lang: Language) => void;
-  toggleLang: () => void;
-  t: PortfolioContent;
-}
+type Idioma = { lang: Language; setLang: (lang: Language) => void; t: Conteudo };
 
-const STORAGE_KEY = "vinicius-portfolio-lang";
-const LANG_CHANGE_EVENT = "vinicius-portfolio-lang-change";
+const CHAVE = "vinicius-portfolio-lang";
+const EVENTO = "vinicius-portfolio-lang-change";
 
-function subscribeToLanguage(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener(LANG_CHANGE_EVENT, callback);
+function assinar(aviso: () => void) {
+  window.addEventListener("storage", aviso);
+  window.addEventListener(EVENTO, aviso);
   return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(LANG_CHANGE_EVENT, callback);
+    window.removeEventListener("storage", aviso);
+    window.removeEventListener(EVENTO, aviso);
   };
 }
 
-function getClientLanguage(): Language {
+function lerIdioma(): Language {
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "pt" || saved === "en") {
-      return saved;
-    }
+    return window.localStorage.getItem(CHAVE) === "en" ? "en" : "pt";
   } catch {
-    // Ignore storage errors in restricted environments.
+    return "pt"; // navegador com armazenamento bloqueado
   }
-  return "pt";
 }
 
-function getServerLanguage(): Language {
-  return "pt";
-}
+const Contexto = createContext<Idioma | null>(null);
 
-const LanguageContext = createContext<LanguageContextValue | undefined>(
-  undefined
-);
-
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const lang = useSyncExternalStore(
-    subscribeToLanguage,
-    getClientLanguage,
-    getServerLanguage
-  );
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const lang = useSyncExternalStore<Language>(assinar, lerIdioma, () => "pt");
 
   useEffect(() => {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-    document.title = portfolioContent[lang].meta.title;
   }, [lang]);
 
-  const setLang = useCallback((nextLang: Language) => {
+  const setLang = useCallback((novo: Language) => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, nextLang);
+      window.localStorage.setItem(CHAVE, novo);
     } catch {
-      // Ignore storage errors in restricted environments.
+      // Sem armazenamento, o idioma continua em português.
     }
-    window.dispatchEvent(new Event(LANG_CHANGE_EVENT));
+    window.dispatchEvent(new Event(EVENTO));
   }, []);
 
-  const toggleLang = useCallback(() => {
-    setLang(lang === "pt" ? "en" : "pt");
-  }, [lang, setLang]);
-
-  return (
-    <LanguageContext.Provider
-      value={{
-        lang,
-        setLang,
-        toggleLang,
-        t: portfolioContent[lang],
-      }}
-    >
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <Contexto.Provider value={{ lang, setLang, t: conteudo[lang] }}>{children}</Contexto.Provider>;
 }
 
 export function useLanguage() {
-  const ctx = useContext(LanguageContext);
-  if (!ctx) {
-    throw new Error("useLanguage must be used within a LanguageProvider");
-  }
-  return ctx;
+  const valor = useContext(Contexto);
+  if (!valor) throw new Error("useLanguage precisa estar dentro de LanguageProvider");
+  return valor;
 }

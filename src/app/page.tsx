@@ -1,25 +1,17 @@
-import { Navbar } from "@/components/navbar";
-import { HeroSection } from "@/components/sections/hero";
-import { AboutSection } from "@/components/sections/about";
-import { SkillsSection } from "@/components/sections/skills";
-import { ExperienceSection } from "@/components/sections/experience";
-import { ProjectsSection } from "@/components/sections/projects";
-import { ContactSection } from "@/components/sections/contact";
-import { Footer } from "@/components/footer";
+import { Abertura } from "@/components/abertura";
+import { Contato } from "@/components/contato";
+import { Projetos } from "@/components/projetos";
+import { Sobre } from "@/components/sobre";
+import { Trajetoria } from "@/components/trajetoria";
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col">
-      <Navbar />
-      <main className="flex-1">
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
+    <main id="conteudo">
+      <Abertura />
+      <Projetos />
+      <Sobre />
+      <Trajetoria />
+      <Contato />
+    </main>
   );
 }

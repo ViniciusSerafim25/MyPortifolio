@@ -1,34 +1,30 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Onest, Unbounded } from "next/font/google";
+import { Topo } from "@/components/topo";
+import { EnergiaProvider } from "@/context/energia-context";
 import { LanguageProvider } from "@/context/language-context";
-import { PortfolioMotionProvider } from "@/components/motion/reveal";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const onest = Onest({ variable: "--font-onest", subsets: ["latin"] });
+const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Vinicius Serafim | Full Stack Developer",
+  title: { default: "Vinicius Serafim, desenvolvedor full stack", template: "%s | Vinicius Serafim" },
   description:
-    "Portfólio profissional de Vinicius Serafim — Desenvolvedor Full Stack especializado em C#, .NET, ASP.NET Core, React, Next.js, TypeScript e SQL Server.",
+    "Portfólio de Vinicius Serafim: sistemas web completos com C#, .NET, React e Next.js, da tela ao banco de dados.",
 };
+
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-[#06070c] text-slate-100">
+    <html lang="pt-BR" className={`${onest.variable} ${unbounded.variable} antialiased`} suppressHydrationWarning>
+      <body>
         <LanguageProvider>
-          <PortfolioMotionProvider>{children}</PortfolioMotionProvider>
+          <EnergiaProvider>
+            <Topo />
+            {children}
+          </EnergiaProvider>
         </LanguageProvider>
       </body>
     </html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Currículo - Vinícius Serafim</title>
+<style>
+  @page { size: A4; margin: 10mm 15mm; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 9.2pt/1.36 Archivo, "Segoe UI", Arial, sans-serif; color: #10211c; }
+  h1 { font-size: 25pt; line-height: 1; letter-spacing: -.02em; }
+  .cargo { font-size: 12pt; font-weight: 700; margin-top: 4pt; }
+  .contato { margin-top: 5pt; }
+  a { color: inherit; text-decoration: none; }
+  h2 { font-size: 11.5pt; margin: 8pt 0 4pt; padding-top: 4pt; border-top: 1.6pt solid #10211c; }
+  h3 { font-size: 10pt; display: flex; justify-content: space-between; gap: 12pt; }
+  h3 span { font-weight: 400; white-space: nowrap; }
+  ul { padding-left: 12pt; margin-top: 2pt; }
+  li { margin-top: 1.5pt; }
+  .item + .item { margin-top: 5pt; }
+  .tec { color: #43564e; margin-top: 1pt; }
+  .grupos p { margin-top: 2pt; }
+</style>
+</head>
+<body>
+<h1>Vinícius Serafim</h1>
+<p class="cargo">Desenvolvedor Full Stack | C#, .NET, React e Next.js</p>
+<p class="contato">Recife, PE | (81) 99215-6421 | <a href="mailto:vinicius.mserafims@gmail.com">vinicius.mserafims@gmail.com</a><br>
+<a href="https://www.linkedin.com/in/vinicius-serafim25/">linkedin.com/in/vinicius-serafim25</a> | <a href="https://github.com/ViniciusSerafim25">github.com/ViniciusSerafim25</a> | <a href="https://vinicius-portfolio-umber.vercel.app">vinicius-portfolio-umber.vercel.app</a></p>
+
+<h2>Resumo</h2>
+<p>Desenvolvedor full stack com dois anos de estágio no DETRAN-PE e projetos próprios. Trabalho com C# e .NET no back-end, React e Next.js no front-end e SQL Server e PostgreSQL no banco. Também faço testes automatizados e publicação em servidor Linux com Docker.</p>
+
+<h2>Experiência</h2>
+<div class="item">
+<h3>DETRAN-PE, Estagiário de Desenvolvimento de Software <span>11/2024 a 11/2026</span></h3>
+<ul>
+<li>Desenvolvi telas do portal de serviços ao cidadão com React, Next.js, TypeScript e Tailwind CSS, junto com a equipe de UI/UX.</li>
+<li>Desenvolvi e mantive APIs REST em C# e .NET 8 (ASP.NET Core), com regras de negócio e integrações.</li>
+<li>Trabalhei nos sistemas de agendamento: disponibilidade, pontos de atendimento, serviços, requerimentos presenciais e o sistema interno que gera vagas a partir de modelos.</li>
+<li>Criei relatórios e consultas operacionais com filtros, usando SQL Server, Dapper e stored procedures.</li>
+<li>Criei componentes reutilizáveis com Storybook e pacotes internos com Verdaccio, e trabalhei com micro frontends.</li>
+<li>Corrigi erros e mantive portais com Razor Pages, Joomla e jQuery. Analisei sistemas legados e migrei funcionalidades para tecnologias mais novas.</li>
+<li>Trabalhei em equipe com Scrumban, usando arquitetura em camadas, Swagger e Git.</li>
+<li>Declaração do período e das atividades, assinada pela chefia, disponível a pedido.</li>
+</ul>
+</div>
+
+<h2>Projetos</h2>
+<div class="item">
+<h3>AgendaFlow, agendamento online para empresas <span><a href="https://github.com/ViniciusSerafim25/AgendaFlow">github.com/ViniciusSerafim25/AgendaFlow</a></span></h3>
+<ul>
+<li>Várias empresas na mesma plataforma, com dados separados por empresa na aplicação e no banco.</li>
+<li>Trava por profissional na transação, que impede dois agendamentos no mesmo horário com pedidos simultâneos.</li>
+<li>Mais de 100 testes automatizados, parte deles com um SQL Server real em container.</li>
+</ul>
+<p class="tec">C#, .NET 10, ASP.NET Core, EF Core, SQL Server, Next.js, TypeScript, Docker, GitHub Actions</p>
+</div>
+<div class="item">
+<h3>PetShop Manager, site e painel de gestão da AcquaPet <span><a href="https://petshopdel.com">petshopdel.com</a></span></h3>
+<ul>
+<li>Pedidos pelo site, agenda, fichas de clientes e animais, financeiro e mensagens prontas para enviar pelo WhatsApp.</li>
+<li>No ar em servidor Linux, com HTTPS e deploy automático a cada push na branch principal.</li>
+</ul>
+<p class="tec">C#, .NET 11, Blazor, EF Core, PostgreSQL, Docker, Caddy, GitHub Actions</p>
+</div>
+<div class="item">
+<h3>Impacto, plataforma de uma comunidade fechada <span>acesso por convite</span></h3>
+<ul>
+<li>Chat em tempo real, calculadoras, planilha pessoal com gráficos e painel administrativo.</li>
+<li>Mais de 200 testes automatizados na API e uma sessão por membro, encerrada ao entrar em outro aparelho.</li>
+</ul>
+<p class="tec">C#, .NET 10, ASP.NET Core, SignalR, EF Core, PostgreSQL, Next.js, TypeScript, Docker</p>
+</div>
+
+<h2>Competências</h2>
+<div class="grupos">
+<p><strong>Front-end:</strong> React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Blazor, Razor Pages, Storybook, micro frontends</p>
+<p><strong>Back-end:</strong> C#, .NET, ASP.NET Core, APIs REST, Swagger, SignalR, autenticação com JWT e cookies, Node.js</p>
+<p><strong>Banco de dados:</strong> SQL Server, PostgreSQL, Entity Framework Core, Dapper, stored procedures</p>
+<p><strong>Infra e testes:</strong> Docker, GitHub Actions, Linux, Caddy, Git, xUnit, Playwright</p>
+</div>
+
+<h2>Formação e idiomas</h2>
+<h3>Estácio, Análise e Desenvolvimento de Sistemas <span>2023 a 2026, concluído</span></h3>
+<p>Português nativo e inglês intermediário</p>
+</body>
+</html>

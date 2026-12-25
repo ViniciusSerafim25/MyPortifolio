@@ -1,52 +1,356 @@
 @import "tailwindcss";
 
+/*
+ * Preto e roxo. Quando o banco da abertura cai (data-energia="desligada"),
+ * o destaque do site inteiro passa para vermelho e o fundo escurece.
+ * As mesmas cores estão em src/components/nucleo.tsx, que desenha em canvas.
+ */
+:root {
+  color-scheme: dark;
+  --fundo: #000;
+  --cartao: #0e0a18;
+  --tinta: #f5f3fa;
+  --suave: #a7a1b5;
+  --linha: rgb(255 255 255 / 0.09);
+  --destaque: #b79bff;
+  --quente: #f0abfc;
+  --botao: #7c3aed;
+  --brilho: 124 58 237;
+}
+:root[data-energia="desligada"] {
+  --cartao: #12070a;
+  --destaque: #fb7185;
+  --quente: #ff5a3c;
+  --botao: #c8143f;
+  --brilho: 225 29 60;
+}
+
 @theme inline {
-  --color-background: #06070c;
-  --color-foreground: #f8fafc;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fundo: var(--fundo);
+  --color-cartao: var(--cartao);
+  --color-tinta: var(--tinta);
+  --color-suave: var(--suave);
+  --color-linha: var(--linha);
+  --color-destaque: var(--destaque);
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-onest), sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
-  color-scheme: dark;
+  scroll-padding-top: 6rem;
 }
-
 body {
-  background-color: #06070c;
-  color: #f8fafc;
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  /* Três clarões ao longo da página. O primeiro começa depois da abertura, que já tem a luz da galáxia. */
+  background:
+    radial-gradient(max(52vw, 24rem) 46rem at 100% 34%, rgb(var(--brilho) / 0.2), transparent 72%),
+    radial-gradient(max(52vw, 24rem) 46rem at 0% 63%, rgb(var(--brilho) / 0.2), transparent 72%),
+    radial-gradient(max(60vw, 26rem) 34rem at 70% 100%, rgb(var(--brilho) / 0.24), transparent 72%),
+    var(--fundo);
+  color: var(--tinta);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  transition: background 0.5s;
 }
-
+h1,
+h2,
+.nome {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 3px;
+}
 ::selection {
-  background: rgba(139, 92, 246, 0.35);
-  color: #f8fafc;
+  background: rgb(var(--brilho) / 0.5);
 }
 
-/* Subtle dot/grid backdrop utility */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* O nome recebe a luz do centro da galáxia, que fica à direita dele. */
+.iluminado {
+  background: radial-gradient(34rem 26rem at 108% 45%, var(--quente), var(--destaque) 38%, var(--tinta) 78%);
+  background-clip: text;
+  color: transparent;
 }
 
-/* Custom sleek scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+.botao {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
+  background: rgb(255 255 255 / 0.04);
+  font-weight: 550;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.botao:hover {
+  border-color: var(--destaque);
+  background: rgb(255 255 255 / 0.08);
+}
+.botao:active {
+  transform: scale(0.97);
+}
+.botao-cheio {
+  border-color: transparent;
+  background: var(--botao);
+  color: #fff;
+  box-shadow: 0 8px 32px -8px rgb(var(--brilho) / 0.7);
+}
+.botao-cheio:hover {
+  border-color: transparent;
+  background: var(--botao);
+  box-shadow: 0 10px 44px -6px rgb(var(--brilho) / 0.95);
+}
+.botao-icone {
+  width: 3rem;
+  padding: 0;
+}
+.botao-icone svg {
+  width: 1.3rem;
+  height: 1.3rem;
 }
 
-::-webkit-scrollbar-track {
-  background: #06070c;
+/* Cartão com uma luz que segue o ponteiro (--mx e --my vêm de cartao.tsx). */
+.cartao {
+  position: relative;
+  border: 1px solid var(--linha);
+  border-radius: 1.75rem;
+  background: var(--cartao);
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.cartao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 0%), rgb(var(--brilho) / 0.22), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+@media (hover: hover) {
+  .cartao:hover {
+    border-color: color-mix(in srgb, var(--destaque) 45%, transparent);
+  }
+  .cartao:hover::before {
+    opacity: 1;
+  }
+}
+.cartao > * {
+  position: relative;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.28);
-  border-radius: 9999px;
+.etiqueta {
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  background: rgb(255 255 255 / 0.04);
+  font-size: 0.875rem;
+}
+/* Anel do sistema a que cada assunto pertence. */
+.anel {
+  width: 3.25rem;
+  flex: none;
+  overflow: visible;
+  color: rgb(255 255 255 / 0.22);
+}
+.anel [data-aceso="true"] {
+  color: var(--destaque);
+  filter: drop-shadow(0 0 5px rgb(var(--brilho)));
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(96, 165, 250, 0.45);
+.icone {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgb(var(--brilho) / 0.2);
+  color: var(--destaque);
+}
+
+/* Print que inclina na direção do ponteiro (--rx e --ry vêm de imagem-viva.tsx). */
+.viva {
+  perspective: 1100px;
+}
+.viva img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.1rem;
+  box-shadow: 0 24px 60px -24px rgb(var(--brilho) / 0.55);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out, filter 0.5s;
+}
+:root[data-energia="desligada"] .viva img {
+  filter: brightness(0.55) saturate(0.6);
+}
+
+/* ---------- abertura ---------- */
+
+/* No computador a galáxia passa por trás do texto e sai pela direita da página. */
+@media (min-width: 64rem) {
+  .abertura .nucleo {
+    position: absolute;
+    top: 50%;
+    right: max(-7rem, -8vw);
+    width: min(66vw, 66rem);
+    margin: 0;
+    transform: translateY(-56%);
+  }
+}
+
+/* Os controles da simulação, numa barra só. */
+.painel {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  border: 1px solid var(--linha);
+  border-radius: 1.75rem;
+  padding: 1.25rem;
+  background: color-mix(in srgb, var(--cartao) 82%, transparent);
+  backdrop-filter: blur(14px);
+}
+@media (min-width: 64rem) {
+  .painel {
+    grid-template-columns: minmax(0, 1fr) 25rem auto;
+    align-items: center;
+    gap: 1.75rem;
+    border-radius: 999px;
+    padding: 0.75rem 1.5rem 0.75rem 1.75rem;
+  }
+}
+
+.nucleo {
+  position: relative;
+  width: 116%;
+  margin: -1rem -8% 1rem;
+  aspect-ratio: 1 / 0.72;
+  touch-action: pan-y;
+}
+.nucleo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.nucleo span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  padding: 0.15rem 0.75rem;
+  background: rgb(7 6 11 / 0.8);
+  color: var(--suave);
+  font-size: 0.875rem;
+  pointer-events: none;
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.nucleo span[data-ativo="true"] {
+  border-color: var(--destaque);
+  color: #fff;
+  box-shadow: 0 0 22px rgb(var(--brilho) / 0.8);
+}
+
+.hora {
+  position: relative;
+  min-height: 3rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.04);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, opacity 0.2s;
+  cursor: pointer;
+}
+.hora:hover:not([aria-disabled="true"]) {
+  border-color: var(--destaque);
+  background: rgb(var(--brilho) / 0.22);
+  box-shadow: 0 0 24px -4px rgb(var(--brilho) / 0.7);
+}
+.hora[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: progress;
+}
+.hora[data-pedido="true"] {
+  border-color: var(--destaque);
+  background: rgb(var(--brilho) / 0.32);
+  opacity: 1;
+}
+.hora[data-reservado="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  right: 0.85rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--destaque);
+}
+
+.chave {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 999px;
+  text-align: left;
+  cursor: pointer;
+}
+.chave i {
+  position: relative;
+  width: 3.5rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.chave i::after {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+.chave[aria-checked="true"] i {
+  background: var(--botao);
+  box-shadow: 0 0 22px -2px rgb(var(--brilho) / 0.8);
+}
+.chave[aria-checked="true"] i::after {
+  transform: translateX(1.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .viva img {
+    transform: none;
+  }
 }

@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfólio de Vinicius Serafim
 
-## Getting Started
+Site em https://vinicius-portfolio-umber.vercel.app, em português e inglês.
 
-First, run the development server:
+A abertura é um núcleo de partículas que reage ao ponteiro: o anel de fora é a tela, o do meio é a API e o centro é o banco. O visitante faz um pedido, acompanha o caminho e pode desligar o banco: o site passa de roxo para vermelho, a API guarda o pedido e ele é gravado quando o banco volta. É uma simulação no navegador, sem servidor.
+
+## Rodar
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Onde mudar
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| O quê | Onde |
+|---|---|
+| Textos, projetos e links (PT e EN) | `src/data/portfolio.ts` |
+| Cores com o banco ligado e desligado | começo de `src/app/globals.css` e de `src/components/nucleo.tsx` |
+| Simulação | `src/components/sistema-vivo.tsx` (regras) e `src/components/nucleo.tsx` (desenho) |
+| Prints dos projetos (só com dados de exemplo) | `public/projetos/` |
+| Currículo | `curriculo/curriculo.html`; abra no Chrome, imprima em PDF e salve em `public/curriculo-vinicius-serafim.pdf` |
