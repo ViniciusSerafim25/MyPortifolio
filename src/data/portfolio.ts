@@ -139,7 +139,7 @@ const pt = {
       desafio: {
         titulo: "Uma sessão por membro",
         texto:
-          "Quando um membro entra em outro aparelho, a API invalida a sessão anterior. Um aviso pelo SignalR leva a tela que ficou aberta de volta ao login e explica o motivo, sem esperar um clique. Só administradores podem manter mais de uma sessão.",
+          "Quando um membro entra em outro aparelho, a API invalida a sessão anterior. Um aviso pelo SignalR leva a tela que ficou aberta de volta ao login e explica o motivo, sem esperar um clique.",
       },
       tecnologias: ["C#", ".NET 10", "ASP.NET Core", "SignalR", "EF Core", "PostgreSQL", "Next.js", "TypeScript", "Tailwind CSS", "xUnit", "Docker", "Linux"],
       imagens: [{ src: "/projetos/impacto-acessos.webp", largura: 1440, altura: 900, alt: "Histórico de acessos no painel da Impacto, com dados de teste" }],
@@ -337,7 +337,7 @@ const en: Conteudo = {
       desafio: {
         titulo: "One session per member",
         texto:
-          "When a member signs in on another device, the API invalidates the previous session. A SignalR message sends the screen that was left open back to the login page and explains why, without waiting for a click. Only administrators can keep more than one session.",
+          "When a member signs in on another device, the API invalidates the previous session. A SignalR message sends the screen that was left open back to the login page and explains why, without waiting for a click.",
       },
       imagens: [{ ...pt.lista[1].imagens[0], alt: "Sign-in history in the Impacto admin panel, with test data" }],
       nota: "Invited members only. The image uses test data.",
